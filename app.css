@@ -1,0 +1,24 @@
+@font-face{font-family:M;src:url(fonts/m.woff) format("woff");font-weight:100 900;font-display:swap}
+:root{--bg:#22010F;--mg:#A31551;--sky:#61CFFF;--dm:#4A0221;--co:#FC9385;--card:#33051A;--line:#5A1430;--mut:#D9A6B4}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:#fff;font-family:M,system-ui,sans-serif;font-size:16px;line-height:1.4}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+input{font:inherit}
+img{display:block;max-width:100%}
+.k{font-weight:800;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--co)}
+.h1{font-weight:900;font-size:26px;line-height:1.05;text-transform:uppercase;letter-spacing:-.01em}
+.h2{font-weight:900;font-size:20px;line-height:1.1;text-transform:uppercase}
+.mut{color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
+.btn{display:block;width:100%;padding:16px;border-radius:14px;background:var(--mg);font-weight:900;font-size:17px;text-transform:uppercase;letter-spacing:.04em;text-align:center}
+.btn:disabled{opacity:.35}
+.btn.sky{background:var(--sky);color:var(--bg)}
+.btn.ghost{background:transparent;border:2px solid var(--line)}
+.pill{display:inline-block;padding:5px 10px;border-radius:99px;font-weight:800;font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:var(--dm);color:var(--co)}
+.pill.live{background:var(--sky);color:var(--bg)}
+.chips{display:flex;gap:6px;margin-top:8px}
+.chip{flex:1;background:var(--dm);border-radius:9px;padding:5px 7px;min-width:0}
+.chip small{display:block;font-weight:800;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--co)}
+.chip span{display:block;font-weight:800;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.err{background:var(--co);color:var(--bg);border-radius:12px;padding:12px;font-weight:700;margin:12px 0}
+.tape{background:repeating-linear-gradient(-45deg,#FC9385 0 14px,#4A0221 14px 28px);height:8px}

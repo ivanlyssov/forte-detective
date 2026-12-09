@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#22010F"><meta name="robots" content="noindex">
+<title>Новогоднее ограбление · Forte</title>
+<link rel="stylesheet" href="app.css">
+<style>
+body{padding-bottom:84px}
+header{position:sticky;top:0;z-index:5;background:rgba(34,1,15,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px}
+.hd b{font-weight:900;font-size:16px;text-transform:uppercase;display:block;line-height:1.1}
+main{padding:4px 16px 20px;max-width:560px;margin:0 auto}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;background:#1A000B;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;padding:10px 0 12px;font-weight:800;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);position:relative}
+nav button i{display:block;font-style:normal;font-size:20px;margin-bottom:2px}
+nav button.on{color:#fff}nav button.on:after{content:"";position:absolute;top:0;left:25%;right:25%;height:3px;background:var(--mg);border-radius:0 0 3px 3px}
+nav button .dot{position:absolute;top:8px;right:calc(50% - 18px);width:9px;height:9px;border-radius:50%;background:var(--sky)}
+.art{border-radius:14px;margin:12px 0;aspect-ratio:16/10;object-fit:cover;width:100%}
+.clue p{margin-top:8px}.hi{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--mg);font-weight:900;text-transform:uppercase;font-size:15px}
+.doc{background:#FFF7F2;color:#2A0614;border-radius:18px;padding:16px;margin:12px 0}
+.doc .k{color:var(--mg)}.doc p{margin-top:9px;font-weight:500}.doc p:before{content:"— ";color:var(--mg);font-weight:900}
+.pick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.pick button{background:var(--dm);border:2px solid transparent;border-radius:12px;padding:6px 4px 7px;text-align:center}
+.pick img{width:100%;aspect-ratio:1;border-radius:50%;object-fit:cover}
+.pick b{display:block;font-weight:900;font-size:15px;margin-top:3px}.pick small{display:block;font-size:10px;font-weight:700;color:var(--mut);line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pick button.sel{border-color:var(--sky);background:#0B3A52}
+.war{display:flex;gap:12px;align-items:center;margin:14px 0;padding:12px;border-radius:14px;border:2px dashed var(--co)}
+.war.on{background:var(--co);color:var(--bg);border-style:solid}
+.war i{font-style:normal;font-weight:900;font-size:24px;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--dm);color:var(--co);flex:none}
+.war.on i{background:var(--bg)}
+.war small{display:block;font-size:12px;font-weight:600;opacity:.85}
+.done{text-align:center;padding:22px 16px;border:2px solid var(--sky);border-radius:18px;margin:12px 0}
+.done .big{font-weight:900;font-size:44px;line-height:1;color:var(--sky);margin:8px 0}
+.sus{display:flex;gap:12px;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;margin:10px 0;width:100%;text-align:left}
+.sus img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid var(--mg);flex:none}
+.sus .no{font-weight:900;font-size:22px;color:var(--co);line-height:1}
+.sus .nm{font-weight:900;font-size:15px;text-transform:uppercase;line-height:1.15}
+.sus q{display:block;font-style:italic;font-size:13px;margin-top:8px;color:#FFE3DD}.sus q:before{content:"«"}.sus q:after{content:"»"}
+.sus.x{opacity:.38}.sus.x .nm{text-decoration:line-through}
+.sus .x-l{font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--sky);text-transform:uppercase}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:10px 0;padding:12px 14px}
+summary{font-weight:900;text-transform:uppercase;font-size:14px;cursor:pointer}
+.row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);gap:10px}
+.row:last-child{border:0}
+.ok{color:#7CF29A}.bad{color:var(--co)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:9;display:flex;align-items:flex-end}
+.modal>div{background:var(--card);width:100%;border-radius:22px 22px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom))}
+.modal .btn{margin-top:10px}
+.news h1{font-weight:900;font-size:30px;line-height:1;text-transform:uppercase;margin:10px 0}
+.news li{margin:0 0 8px 18px}
+.place{font-weight:900;font-size:64px;line-height:1;color:var(--sky)}
+.rv{display:flex;gap:12px;align-items:flex-start}.rv img{width:58px;height:58px;border-radius:50%;object-fit:cover;border:3px solid var(--co);flex:none}
+input.in{width:100%;padding:14px;border-radius:12px;border:2px solid var(--line);background:#1A000B;color:#fff;font-weight:800;font-size:18px;margin:10px 0}
+.lb{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}.lb b{width:28px;font-weight:900;color:var(--co)}.lb span{flex:1;font-weight:700}.lb.me{color:var(--sky)}
+</style></head>
+<body>
+<header id="H"></header>
+<main id="M"><div class="card mut">Загрузка…</div></main>
+<nav id="N"></nav>
+<div id="X"></div>
+<script src="data.js"></script>
+<script src="api.js"></script>
+<script>
+var LK='hx_t_'+GAME, T=(Q.get('t')||'').toUpperCase().trim()||localStorage.getItem(LK)||'';
+if(Q.get('t')){localStorage.setItem(LK,T);history.replaceState(null,'',location.pathname+(GAME!=='forte'?'?g='+GAME:''));}
+var S=null, last='', tab='case', pick={}, war=false, busy=false, editName=false, errMsg='';
+var X=JSON.parse(localStorage.getItem('hx_x_'+GAME)||'{}');
+var SUS={};D.sus.forEach(function(s){SUS[s.n]=s;});
+function p2(n){return (n<10?'0':'')+n;}
+function por(n){return 'img/s'+p2(n)+'.jpg';}
+function myAns(r){return S&&S.ans.filter(function(a){return a.r===r;})[0];}
+function warUsed(){return S&&S.ans.filter(function(a){return a.warrant;})[0];}
+
+function load(){
+  if(!T){return render();}
+  return rpc('hx_me',{p_code:GAME,p_t:T}).then(function(d){
+    if(d.err==='notable'){localStorage.removeItem(LK);T='';errMsg='Код стола не найден. Проверьте код на тенте.';S=null;return render();}
+    if(d.err){errMsg='Игра не найдена';return render();}
+    var j=JSON.stringify(d); if(j===last)return; var ae=document.activeElement; if(ae&&ae.tagName==='INPUT'&&S)return; last=j; S=d; errMsg=''; render();
+  }).catch(function(){ /* сеть мигнула — попробуем на следующем такте */ });
+}
+setInterval(function(){if(!document.hidden&&!busy)load();},4000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)load();});
+
+function stageLbl(){
+  if(!S)return '';
+  if(S.revealed)return '<span class="pill live">Разоблачение</span>';
+  if(S.stage===0)return '<span class="pill">Ждём начала</span>';
+  var t=S.stage===6?'Финал':'Раунд '+S.stage+' из 5';
+  return '<span class="pill'+(S.locked?'':' live')+'">'+t+(S.locked?' · закрыт':'')+'</span>';
+}
+function render(){
+  var H=document.getElementById('H'),M=document.getElementById('M'),N=document.getElementById('N');
+  if(!S){H.innerHTML='<div class="tape"></div>';N.innerHTML='';M.innerHTML=joinView();return;}
+  H.innerHTML='<div class="tape"></div><div class="hd"><div><span class="k">Стол №'+S.tno+'</span><b>'+esc(S.name||'Агентство без названия')+'</b></div>'+stageLbl()+'</div>';
+  var tabs=[['case','🔎','Дело'],['dos','🗂','Досье'],['news','📰','Газета'],['prot','📝','Протокол']];
+  N.innerHTML=tabs.map(function(t){var dot=t[0]==='case'&&tab!=='case'&&S.stage>0&&!myAns(S.stage)&&!S.locked&&!S.revealed;
+    return '<button class="'+(tab===t[0]?'on':'')+'" onclick="go(\''+t[0]+'\')"><i>'+t[1]+'</i>'+t[2]+(dot?'<span class="dot"></span>':'')+'</button>';}).join('');
+  M.innerHTML=(errMsg?'<div class="err">'+esc(errMsg)+'</div>':'')+({case:caseView,dos:dosView,news:newsView,prot:protView})[tab]();
+}
+function go(t){tab=t;render();scrollTo(0,0);}
+
+function joinView(){
+  return '<div class="card" style="margin-top:22px"><div class="k">Forte · '+esc(D.date)+'</div><div class="h1" style="margin:8px 0">Новогоднее ограбление</div>'+
+    '<p class="mut">Отсканируйте QR-код на тенте своего стола — или введите код стола, он напечатан крупно под QR.</p>'+
+    (errMsg?'<div class="err">'+esc(errMsg)+'</div>':'')+
+    '<input class="in" id="tc" placeholder="Код стола, например 07ABC" autocapitalize="characters" autocomplete="off" maxlength="6">'+
+    '<button class="btn" onclick="joinCode()">Войти в агентство</button></div>';
+}
+function joinCode(){var v=(document.getElementById('tc').value||'').toUpperCase().replace(/\s/g,'');if(!v)return;T=v;localStorage.setItem(LK,T);errMsg='';last='';load();}
+
+function nameBlock(){
+  if(S.name&&!editName)return '<div class="card"><div class="k">Ваше агентство</div><div class="h2" style="margin:6px 0 10px">'+esc(S.name)+'</div><button class="btn ghost" onclick="editName=true;render()">Изменить название</button></div>';
+  return '<div class="card"><div class="k">Шаг 1</div><div class="h2" style="margin:6px 0">Придумайте название детективного агентства</div>'+
+    '<input class="in" id="nm" maxlength="40" placeholder="Например: Шерлок и Ёлки" value="'+esc(S.name||'')+'"><button class="btn" onclick="saveName()">Сохранить</button></div>';
+}
+function saveName(){var v=document.getElementById('nm').value.trim();if(!v)return;busy=true;
+  rpc('hx_name',{p_code:GAME,p_t:T,p_name:v}).then(function(){editName=false;busy=false;last='';load();});}
+
+function roundBlock(r,full){
+  var h='<div class="card clue"><div class="k">'+esc(r.lab)+'</div><div class="h1" style="margin-top:6px">'+esc(r.title)+'</div>'+
+    '<img class="art" src="img/'+r.art+'.jpg" alt=""><p>'+esc(r.text)+'</p>'+(r.hi?'<div class="hi">'+esc(r.hi)+'</div>':'')+(r.q?'<div class="hi" style="background:var(--sky);color:var(--bg)">'+esc(r.q)+'</div>':'')+'</div>';
+  if(r.ftitle)h+='<div class="doc"><div class="k">Папка дела №'+r.n+' · документ следствия</div><div class="h2" style="margin-top:6px">'+esc(r.ftitle)+'</div>'+
+    '<img class="art" src="img/'+r.fart+'.jpg" alt="">'+r.ftext.map(function(t){return '<p>'+esc(t)+'</p>';}).join('')+'</div>';
+  return h;
+}
+function caseView(){
+  if(S.revealed)return revealView();
+  if(S.stage===0)return nameBlock()+'<div class="card"><div class="k">Что случилось</div><p style="margin-top:8px">'+esc(D.news.lead)+'</p><ul style="margin-top:12px">'+
+    D.news.facts.map(function(f){return '<li style="margin:0 0 8px 18px">'+esc(f)+'</li>';}).join('')+'</ul></div>'+
+    '<div class="done"><div class="k">Ждём ведущего</div><p style="margin-top:8px">Первая улика появится здесь сама. Пока изучите <b>Досье</b> и <b>Газету</b>.</p></div>';
+  var cur=S.rounds[S.rounds.length-1], h='';
+  if(!S.name)h+=nameBlock();
+  h+=roundBlock(cur)+answerBlock(cur);
+  var prev=S.rounds.slice(0,-1).reverse();
+  if(prev.length)h+='<div class="k" style="margin-top:22px">Прошлые улики</div>'+prev.map(function(r){var a=myAns(r.n);
+    return '<details><summary>'+(r.n===6?'Финал':'Раунд '+r.n)+' · '+esc(r.title)+(a?' · ваш ответ №'+p2(a.picks[0]):'')+'</summary>'+roundBlock(r)+'</details>';}).join('');
+  return h;
+}
+function answerBlock(r){
+  var a=myAns(r.n), fin=r.n===6;
+  if(a)return '<div class="done"><div class="k">Протокол принят</div><div class="big">'+a.picks.map(function(n){return '№'+p2(n);}).join(' + ')+'</div>'+
+    '<div style="font-weight:800">'+a.picks.map(function(n){return esc(SUS[n].name);}).join(' и ')+'</div>'+
+    (a.warrant?'<div class="pill" style="margin-top:10px;background:var(--co);color:var(--bg)">Ордер ×2</div>':'')+
+    '<p class="mut" style="margin-top:10px">Сдан '+a.ord+'-м по счёту. Верно или нет — узнаете в финале.</p></div>';
+  if(S.locked)return '<div class="done" style="border-color:var(--co)"><div class="k">Приём протоколов закрыт</div><p style="margin-top:8px">Вы не успели сдать протокол в этом раунде. Ждите следующую улику.</p></div>';
+  var sel=pick[r.n]||[], need=fin?2:1;
+  var h='<div class="card"><div class="k">'+(fin?'Финальный протокол':'Протокол раунда '+r.n)+'</div><div class="h2" style="margin-top:6px">'+(fin?'Выберите двоих: кто нёс мешок на крышу':'Кто вор раунда?')+'</div>'+
+    '<p class="mut" style="font-size:13px;margin-top:6px">'+(fin?'Отвечайте по своим версиям воров. По 1 очку за каждого верного.':'Верно — 2 очка. Первым трём верным протоколам — ещё +1. Сдать можно один раз.')+'</p>'+
+    '<div class="pick">'+D.sus.map(function(s){return '<button class="'+(sel.indexOf(s.n)>=0?'sel':'')+'" onclick="tap('+r.n+','+s.n+')"><img src="'+por(s.n)+'" alt=""><b>'+p2(s.n)+'</b><small>'+esc(s.name.split(' ')[0])+'</small></button>';}).join('')+'</div>';
+  if(!fin){var wu=warUsed();
+    h+=wu?'<p class="mut" style="margin-top:14px;font-size:13px">Ордер ×2 уже использован в раунде '+wu.r+'.</p>':
+      '<button class="war'+(war?' on':'')+'" onclick="war=!war;render()"><i>×2</i><div><b>'+(war?'Ордер приложен':'Приложить ордер ×2')+'</b><small>Один на всю игру. Верно — очки ×2, ошибка — минус 2.</small></div></button>';}
+  h+='<button class="btn sky" style="margin-top:12px" '+(sel.length===need?'':'disabled')+' onclick="ask('+r.n+')">Сдать протокол</button></div>';
+  return h;
+}
+function tap(r,n){var s=(pick[r]||[]).slice(),i=s.indexOf(n),need=r===6?2:1;
+  if(i>=0)s.splice(i,1);else{if(s.length>=need)s=need===1?[]:s.slice(1);s.push(n);} pick[r]=s;render();}
+function ask(r){var s=pick[r]||[];
+  document.getElementById('X').innerHTML='<div class="modal" onclick="if(event.target===this)closeM()"><div><div class="k">Подтвердите</div><div class="h2" style="margin:8px 0">'+
+    s.map(function(n){return '№'+p2(n)+' '+esc(SUS[n].name);}).join('<br>')+'</div>'+(war&&r<6?'<div class="pill" style="background:var(--co);color:var(--bg)">с ордером ×2</div>':'')+
+    '<p class="mut" style="margin-top:10px">Изменить ответ после отправки будет нельзя.</p><button class="btn sky" id="sb" onclick="submit('+r+')">Отправить</button><button class="btn ghost" onclick="closeM()">Ещё подумаем</button></div></div>';}
+function closeM(){document.getElementById('X').innerHTML='';}
+function submit(r){var b=document.getElementById('sb');b.disabled=true;b.textContent='Отправляем…';busy=true;
+  rpc('hx_submit',{p_code:GAME,p_t:T,p_r:r,p_picks:pick[r],p_warrant:r<6&&war}).then(function(d){busy=false;closeM();
+    var m={locked:'Приём протоколов уже закрыт.',closed:'Раунд уже сменился.',dup:'Ваш стол уже сдал протокол в этом раунде.',warrant:'Ордер уже использован.',bad:'Выберите ответ заново.'};
+    errMsg=d.err?(m[d.err]||'Ошибка, попробуйте ещё раз'):''; if(!d.err)war=false; last='';load();
+  }).catch(function(){busy=false;closeM();errMsg='Нет связи. Проверьте интернет и нажмите ещё раз.';render();});}
+
+function dosView(){
+  return '<div class="k" style="margin-top:12px">12 подозреваемых · воров среди них пятеро</div><p class="mut" style="font-size:13px;margin-top:4px">Нажмите на карточку, чтобы вычеркнуть подозреваемого (видно только на этом телефоне).</p>'+
+    D.sus.map(function(s){return '<button class="sus'+(X[s.n]?' x':'')+'" onclick="xo('+s.n+')"><img src="'+por(s.n)+'" alt=""><div style="flex:1;min-width:0"><div style="display:flex;gap:8px;align-items:baseline"><span class="no">'+p2(s.n)+'</span><span class="nm">'+esc(s.name)+'</span></div>'+
+      '<div class="mut" style="font-size:12px;font-weight:600">'+esc(s.job)+(X[s.n]?' · <span class="x-l">вычеркнут</span>':'')+'</div>'+
+      '<div class="chips"><div class="chip"><small>Был у</small><span>'+esc(s.zone)+'</span></div><div class="chip"><small>Принёс</small><span>'+esc(s.gift)+'</span></div><div class="chip"><small>Пил</small><span>'+esc(s.drink)+'</span></div></div>'+
+      '<q>'+esc(s.say)+'</q></div></button>';}).join('');
+}
+function xo(n){X[n]=!X[n];localStorage.setItem('hx_x_'+GAME,JSON.stringify(X));render();}
+function newsView(){var N=D.news;
+  return '<div class="card news"><div class="k">Вечерний Forte · спецвыпуск · '+esc(D.date)+'</div><h1>'+esc(N.title)+'</h1><p style="font-weight:700">'+esc(N.lead)+'</p><img class="art" src="img/p0.jpg" alt="">'+
+    N.body.map(function(p){return '<p style="margin-top:10px">'+esc(p)+'</p>';}).join('')+'</div>'+
+    '<div class="card" style="background:var(--dm)"><div class="k">Правила следствия</div><ul style="margin-top:10px">'+N.facts.map(function(f){return '<li style="margin:0 0 8px 18px">'+esc(f)+'</li>';}).join('')+'</ul></div>'+
+    '<div class="card" style="border-style:dashed;border-color:var(--co)"><div class="k">Частные объявления</div>'+N.ads.map(function(a){return '<p style="font-style:italic;margin-top:8px">'+esc(a)+'</p>';}).join('')+'</div>';
+}
+function protView(){
+  var wu=warUsed(), rows='';
+  for(var r=1;r<=6;r++){var a=myAns(r), nm=r===6?'Крыша':'Раунд '+r;
+    rows+='<div class="row"><b>'+nm+'</b><span>'+(a?a.picks.map(function(n){return '№'+p2(n);}).join('+')+(a.warrant?' · ×2':'')+(S.revealed?' · <b class="'+(a.pts>0?'ok':'bad')+'">'+(a.pts>0?'+':'')+a.pts+'</b>':' · сдан '+a.ord+'-м'):(r<=S.stage?'<span class="bad">не сдан</span>':'<span class="mut">—</span>'))+'</span></div>';}
+  return nameBlock()+'<div class="card"><div class="k">Протоколы вашего агентства</div>'+rows+'</div>'+
+    '<div class="card"><div class="k">Ордер ×2</div><p style="margin-top:6px">'+(wu?'Использован в раунде '+wu.r+'.':'Ещё не использован. Приложите его к протоколу, в котором уверены.')+'</p></div>'+
+    '<div class="card mut" style="font-size:13px">Очки: верный вор — 2, первым трём верным — 3. Ордер: верно ×2, ошибка −2. Крыша — по 1 за каждого. Максимум 20.</div>';
+}
+function revealView(){
+  var me=S.board.filter(function(b){return b.tno===S.tno;})[0]||{total:0}, place=S.board.indexOf(me)+1, h='';
+  h+='<div class="done"><div class="k">Итог агентства</div><div class="place">'+(me.total||0)+'</div><div style="font-weight:800">очков · '+(place?place+'-е место из '+S.board.length:'')+'</div></div>';
+  S.key.forEach(function(k){var a=myAns(k.n), fin=k.n===6;
+    h+='<div class="card"><div class="k">'+(fin?'Финал · крыша':'Раунд '+k.n+' · вор')+'</div>'+k.ans.map(function(n){return '<div class="rv" style="margin-top:10px"><img src="'+por(n)+'" alt=""><div><div class="h2">№'+p2(n)+' '+esc(SUS[n].name)+'</div><div class="mut" style="font-size:13px">'+esc(SUS[n].job)+'</div></div></div>';}).join('')+
+      '<p style="margin-top:10px;font-size:14px">'+esc(k.why)+'</p><div class="row" style="margin-top:6px"><span class="mut">Ваш ответ</span><b class="'+(a&&a.pts>0?'ok':'bad')+'">'+(a?a.picks.map(function(n){return '№'+p2(n);}).join('+')+(a.warrant?' ×2':'')+' · '+(a.pts>0?'+':'')+a.pts:'не сдан · 0')+'</b></div></div>';});
+  h+='<div class="card"><div class="k">Таблица агентств</div>'+S.board.map(function(b,i){return '<div class="lb'+(b.tno===S.tno?' me':'')+'"><b>'+(i+1)+'</b><span>'+esc(b.name)+'</span><strong>'+b.total+'</strong></div>';}).join('')+'</div>';
+  return h;
+}
+load();
+</script>
+</body></html>

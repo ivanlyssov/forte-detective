@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Пульт ведущего · Ограбление</title>
+<link rel="stylesheet" href="app.css">
+<style>
+body{padding:14px}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.st{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.st button{padding:12px 14px;border-radius:12px;background:var(--dm);font-weight:900;text-transform:uppercase;font-size:13px}
+.st button.on{background:var(--sky);color:var(--bg)}
+.act{display:flex;flex-wrap:wrap;gap:8px}
+.act button{padding:12px 16px;border-radius:12px;font-weight:900;text-transform:uppercase;font-size:13px;background:var(--mg)}
+.act .warn{background:transparent;border:2px solid var(--co);color:var(--co)}
+.big{font-weight:900;font-size:40px;line-height:1;color:var(--sky)}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+th{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--co);text-align:left;padding:6px 4px;border-bottom:1px solid var(--line)}
+td{padding:7px 4px;border-bottom:1px solid var(--line);white-space:nowrap}
+td.c{cursor:pointer;font-weight:800}td.cur{background:#3A0A20}
+.ok{color:#7CF29A}.bad{color:var(--co)}.w{background:var(--co);color:var(--bg);border-radius:4px;padding:0 3px;font-size:10px;margin-left:2px}
+.on1{display:inline-block;width:8px;height:8px;border-radius:50%;background:#7CF29A;margin-right:6px}.off1{background:#555}
+.lnk{font-size:12px;word-break:break-all}.lnk a{color:var(--sky)}
+</style></head>
+<body>
+<div id="A"><div class="card">Загрузка…</div></div>
+<script src="api.js"></script>
+<script>
+var PK='hx_pin_'+GAME, PIN=location.hash.slice(1)||localStorage.getItem(PK)||'', S=null, showAll=false;
+if(location.hash){localStorage.setItem(PK,PIN);history.replaceState(null,'',location.pathname+location.search);}
+var ST=['Лобби','Р1','Р2','Р3','Р4','Р5','Финал'];
+function p2(n){return (n<10?'0':'')+n;}
+function call(act,arg){return rpc('hx_admin',{p_code:GAME,p_pin:PIN,p_act:act||'state',p_arg:arg==null?null:arg}).then(function(d){
+  if(d.err){S=null;document.getElementById('A').innerHTML=login();return;} S=d;render();});}
+function login(){return '<div class="card" style="max-width:420px;margin:40px auto"><div class="k">Игра «'+esc(GAME)+'»</div><div class="h2" style="margin:8px 0">Пульт ведущего</div><input class="in" id="pn" type="password" inputmode="numeric" placeholder="PIN" style="width:100%;padding:14px;border-radius:12px;border:2px solid var(--line);background:#1A000B;color:#fff;font-size:20px;margin:10px 0"><button class="btn" onclick="PIN=document.getElementById(\'pn\').value.trim();localStorage.setItem(PK,PIN);call()">Войти</button></div>';}
+function sure(q,f){if(confirm(q))f();}
+function cell(t,r){var p=S.pts.filter(function(x){return x.tno===t&&x.r===r;})[0];
+  if(!p)return '<td class="'+(r===S.stage?'cur':'')+'"><span class="mut">·</span></td>';
+  var pick=p.pick.map(p2).join('+');
+  return '<td class="c '+(r===S.stage?'cur':'')+'" onclick="del('+t+','+r+')" title="сдан '+p.ord+'-м"><span class="'+(p.ok?'ok':'bad')+'">'+pick+(p.ok?' ✓':' ✗')+'</span>'+(p.warrant?'<span class="w">×2</span>':'')+
+    ' <span class="mut" style="font-size:11px">'+p.ord+'</span>'+(p.okord&&p.okord<=3?'<span class="w" style="background:var(--sky)">+1</span>':'')+'</td>';}
+function del(t,r){if(r!==S.stage||S.revealed)return;sure('Удалить протокол стола №'+t+' в этом раунде? Стол сможет сдать заново.',function(){call('del',t);});}
+function render(){
+  var tot={};S.board.forEach(function(b){tot[b.tno]=b;});
+  var act=S.teams.filter(function(t){return t.seen||tot[t.tno];});
+  var list=showAll?S.teams:act;
+  var sub=S.pts.filter(function(p){return p.r===S.stage;}).length;
+  var now=new Date(S.now).getTime();
+  var h='<div class="top"><div><div class="k">Пульт · игра «'+esc(GAME)+'»</div><div class="h1">'+(S.revealed?'Разоблачение':S.stage===0?'Лобби':S.stage===6?'Финал':'Раунд '+S.stage)+(S.locked&&!S.revealed?' · приём закрыт':'')+'</div></div>'+
+    (S.stage>0&&!S.revealed?'<div style="text-align:right"><div class="big">'+sub+' / '+act.length+'</div><div class="k">сдали протокол</div></div>':'')+'</div>';
+  h+='<div class="st">'+ST.map(function(l,i){return '<button class="'+(S.stage===i?'on':'')+'" onclick="stage('+i+')">'+l+'</button>';}).join('')+'</div>';
+  h+='<div class="act">'+(S.locked?'<button onclick="call(\'unlock\')">Открыть приём</button>':'<button onclick="call(\'lock\')">Закрыть приём</button>')+
+    (S.revealed?'<button class="warn" onclick="call(\'hide\')">Скрыть разоблачение</button>':'<button style="background:var(--sky);color:var(--bg)" onclick="sure(\'Показать воров и очки на всех телефонах и табло?\',function(){call(\'reveal\')})">Разоблачение + итоги</button>')+
+    '<button class="warn" onclick="sure(\'СБРОСИТЬ игру: удалить все ответы и названия?\',function(){sure(\'Точно? Отменить нельзя.\',function(){call(\'reset\')})})">Сброс игры</button></div>';
+  h+='<div class="card" style="overflow-x:auto"><div class="k">Столы ('+act.length+' подключено) · клик по ответу текущего раунда — удалить</div><table><tr><th>№</th><th>Агентство</th>'+
+    [1,2,3,4,5].map(function(r){return '<th>Р'+r+'</th>';}).join('')+'<th>Крыша</th><th>Итого</th></tr>'+
+    list.map(function(t){var on=t.seen&&now-new Date(t.seen).getTime()<60000;
+      return '<tr><td><b>'+t.tno+'</b></td><td><span class="on1'+(on?'':' off1')+'"></span>'+esc(t.name||'—')+' <span class="mut" style="font-size:11px">'+t.tcode+'</span></td>'+
+        [1,2,3,4,5,6].map(function(r){return cell(t.tno,r);}).join('')+'<td><b>'+(tot[t.tno]?tot[t.tno].total:0)+'</b></td></tr>';}).join('')+
+    '</table><button class="btn ghost" style="margin-top:10px" onclick="showAll=!showAll;render()">'+(showAll?'Только подключённые':'Показать все 16 столов')+'</button></div>';
+  h+='<div class="card"><div class="k">Рейтинг (видите только вы до разоблачения)</div>'+S.board.map(function(b,i){return '<div class="row" style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)"><span>'+(i+1)+'. '+esc(b.name)+' <span class="mut">(стол '+b.tno+', воров '+b.found+'/5)</span></span><b>'+b.total+'</b></div>';}).join('')+
+    '<p class="mut" style="margin-top:8px;font-size:13px">Ничья — вопрос: «Номер чека из бара (папка №1)?» → 0412, кто первым.</p></div>';
+  h+='<details class="card"><summary class="k">Ответы (секретно)</summary><p style="margin-top:8px">'+S.key.map(function(k){return (k.n===6?'Крыша':'Р'+k.n)+': №'+k.ans.map(p2).join(' и №');}).join(' · ')+'</p></details>';
+  var base=location.href.replace(/host\.html.*$/,'');
+  h+='<div class="card lnk"><div class="k">Ссылки</div><p>Табло на экран: <a href="'+base+'board.html'+(GAME!=='forte'?'?g='+GAME:'')+'" target="_blank">'+base+'board.html'+(GAME!=='forte'?'?g='+GAME:'')+'</a></p><p>Сайт команд: '+base+(GAME!=='forte'?'?g='+GAME:'')+'</p></div>';
+  document.getElementById('A').innerHTML=h;
+}
+function stage(i){if(i===S.stage)return; sure('Открыть «'+ST[i]+'»? Телефоны сразу покажут '+(i===0?'лобби':i===6?'финальный вопрос':'улику и папку раунда '+i)+'.',function(){call('open',i);});}
+call(); setInterval(function(){if(S&&!document.hidden)call();},3000);
+</script>
+</body></html>
