@@ -31,7 +31,7 @@ nav button .dot{position:absolute;top:8px;right:calc(50% - 18px);width:9px;heigh
 .war small{display:block;font-size:12px;font-weight:600;opacity:.85}
 .done{text-align:center;padding:22px 16px;border:2px solid var(--sky);border-radius:18px;margin:12px 0}
 .done .big{font-weight:900;font-size:44px;line-height:1;color:var(--sky);margin:8px 0}
-.sus{display:flex;gap:12px;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;margin:10px 0;width:100%;text-align:left}
+.sus{display:block;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;margin:10px 0;width:100%;text-align:left}
 .sus img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid var(--mg);flex:none}
 .sus .no{font-weight:900;font-size:22px;color:var(--co);line-height:1}
 .sus .nm{font-weight:900;font-size:15px;text-transform:uppercase;line-height:1.15}
@@ -169,10 +169,10 @@ function submit(r){var b=document.getElementById('sb');b.disabled=true;b.textCon
 
 function dosView(){
   return '<div class="k" style="margin-top:12px">12 подозреваемых · воров среди них пятеро</div><p class="mut" style="font-size:13px;margin-top:4px">Нажмите на карточку, чтобы вычеркнуть подозреваемого (видно только на этом телефоне).</p>'+
-    D.sus.map(function(s){return '<button class="sus'+(X[s.n]?' x':'')+'" onclick="xo('+s.n+')"><img src="'+por(s.n)+'" alt=""><div style="flex:1;min-width:0"><div style="display:flex;gap:8px;align-items:baseline"><span class="no">'+p2(s.n)+'</span><span class="nm">'+esc(s.name)+'</span></div>'+
-      '<div class="mut" style="font-size:12px;font-weight:600">'+esc(s.job)+(X[s.n]?' · <span class="x-l">вычеркнут</span>':'')+'</div>'+
+    D.sus.map(function(s){return '<button class="sus'+(X[s.n]?' x':'')+'" onclick="xo('+s.n+')"><div style="display:flex;gap:12px;align-items:center"><img src="'+por(s.n)+'" alt=""><div style="min-width:0"><div style="display:flex;gap:8px;align-items:baseline"><span class="no">'+p2(s.n)+'</span><span class="nm">'+esc(s.name)+'</span></div>'+
+      '<div class="mut" style="font-size:12px;font-weight:600">'+esc(s.job)+(X[s.n]?' · <span class="x-l">вычеркнут</span>':'')+'</div></div></div>'+
       '<div class="chips"><div class="chip"><small>Был у</small><span>'+esc(s.zone)+'</span></div><div class="chip"><small>Принёс</small><span>'+esc(s.gift)+'</span></div><div class="chip"><small>Пил</small><span>'+esc(s.drink)+'</span></div></div>'+
-      '<q>'+esc(s.say)+'</q></div></button>';}).join('');
+      '<q>'+esc(s.say)+'</q></button>';}).join('');
 }
 function xo(n){X[n]=!X[n];localStorage.setItem('hx_x_'+GAME,JSON.stringify(X));render();}
 function newsView(){var N=D.news;
