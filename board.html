@@ -19,10 +19,10 @@ body{display:flex;flex-direction:column;background:radial-gradient(ellipse at 70
 .lobby img{height:52vh;border-radius:2vh;background:#fff;padding:1.2vh}
 .lobby .h1{font-size:6vh}.lobby p{font-size:3vh;font-weight:700;margin-top:2vh;max-width:40vw}
 .lb{flex:1;display:flex;flex-direction:column;gap:1vh;margin-top:3vh;min-height:0}
-.r{flex:1;max-height:8.5vh;min-height:0;display:flex;align-items:center;gap:2vw;padding:1.1vh 2vw;border-radius:1.6vh;background:var(--card);opacity:0;transform:translateY(2vh);transition:.6s}
+.r{flex:none;height:var(--h);display:flex;align-items:center;gap:2vw;padding:0 2vw;border-radius:1.6vh;background:var(--card);opacity:0;transform:translateY(2vh);transition:.6s}
 .r.in{opacity:1;transform:none}
-.r .p{font-weight:900;font-size:4vh;width:6vw;color:var(--co)}.r .n{flex:1;font-weight:900;font-size:3.4vh;text-transform:uppercase}
-.r .f{font-weight:700;font-size:2.2vh;color:var(--mut)}.r .s{font-weight:900;font-size:4.4vh;color:var(--sky);width:8vw;text-align:right}
+.r .p{font-weight:900;font-size:calc(var(--h)*.5);width:6vw;color:var(--co)}.r .n{flex:1;font-weight:900;font-size:calc(var(--h)*.42);text-transform:uppercase}
+.r .f{font-weight:700;font-size:calc(var(--h)*.28);color:var(--mut)}.r .s{font-weight:900;font-size:calc(var(--h)*.55);color:var(--sky);width:8vw;text-align:right}
 .r.top{background:var(--mg)}.r.top .p,.r.top .s{color:#fff}
 </style></head>
 <body>
@@ -36,7 +36,7 @@ function render(anim){
   var B=document.getElementById('B'), on=S.teams.filter(function(t){return t.on;});
   if(S.revealed&&S.board){
     var b=S.board;
-    B.innerHTML='<div class="t"><div><div class="k">Новогоднее ограбление · Forte</div><div class="h1">Итоги следствия</div></div></div><div class="lb">'+
+    B.innerHTML='<div class="t"><div><div class="k">Новогоднее ограбление · Forte</div><div class="h1">Итоги следствия</div></div></div><div class="lb" style="--h:'+Math.min(8.5,(74-b.length)/b.length).toFixed(2)+'vh">'+
       b.map(function(x,i){return '<div class="r'+(i<3?' top':'')+'" data-i="'+i+'"><div class="p">'+(i+1)+'</div><div class="n">'+esc(x.name)+'</div><div class="f">воров найдено: '+x.found+' из 5</div><div class="s">'+x.total+'</div></div>';}).join('')+'</div>';
     var rows=[].slice.call(B.querySelectorAll('.r')).reverse(); // снизу вверх, топ-3 последними
     if(anim){var t=600;rows.forEach(function(r,k){t+=rows.length-k<=3?1800:350;setTimeout(function(){r.classList.add('in');},t);});}
