@@ -17,21 +17,21 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000}
 .ttl{position:absolute;left:110px;font-weight:900;text-transform:uppercase;line-height:.95;letter-spacing:-.01em;color:#fff}
 .txt{position:absolute;left:110px;font-weight:500;font-size:40px;line-height:1.38;color:#F3DCE3;width:900px}
 .txt em{font-style:normal;font-weight:800;color:var(--co)}
-.ring{position:absolute;right:130px;top:150px;width:720px;height:720px;border-radius:50%;background:#1A000B;border:0}
-.ring::before{content:"";position:absolute;inset:-34px;border-radius:50%;border:12px dashed var(--co)}
+.ring{position:absolute;right:130px;top:235px;width:600px;height:600px;border-radius:50%;background:#1A000B;border:0}
+.ring::before{content:"";position:absolute;inset:-30px;border-radius:50%;border:12px dashed var(--co)}
 .ring img{width:100%;height:100%;border-radius:50%;object-fit:cover}
-.tm{position:absolute;right:110px;top:56px;text-align:right;font-weight:900;line-height:1;color:var(--sky)}
-.tm b{display:block;font-size:150px;font-variant-numeric:tabular-nums}
+.tm{position:absolute;right:110px;top:36px;text-align:right;font-weight:900;line-height:1;color:var(--sky)}
+.tm b{display:block;font-size:112px;font-variant-numeric:tabular-nums}
 .tm small{display:block;font-weight:800;font-size:24px;letter-spacing:.16em;text-transform:uppercase;color:var(--co);margin-top:6px}
 .tm.low b{color:var(--co);animation:pu 1s infinite}.tm.dim b{opacity:.45}
 @keyframes pu{50%{opacity:.45}}
 .note{position:absolute;left:110px;bottom:150px;font-weight:800;font-size:30px;letter-spacing:.06em;text-transform:uppercase;color:var(--sky)}
 .chips{position:absolute;left:110px;display:flex;gap:28px}
-.chip{background:var(--dm);border-radius:26px;padding:20px 34px;min-width:220px}
-.chip b{display:block;font-weight:900;font-size:80px;line-height:1;color:var(--co)}
-.chip span{display:block;font-weight:800;font-size:24px;letter-spacing:.1em;text-transform:uppercase;margin-top:6px}
+.chip{background:var(--dm);border-radius:22px;padding:14px 28px;min-width:200px}
+.chip b{display:block;font-weight:900;font-size:62px;line-height:1;color:var(--co)}
+.chip span{display:block;font-weight:800;font-size:22px;letter-spacing:.1em;text-transform:uppercase;margin-top:6px}
 .rl{position:absolute;left:110px;top:250px;width:1060px;list-style:none}
-.rl li{display:flex;gap:28px;align-items:flex-start;margin-bottom:30px;font-weight:600;font-size:37px;line-height:1.3;color:#F3DCE3}
+.rl li{display:flex;gap:28px;align-items:flex-start;margin-bottom:22px;font-weight:600;font-size:35px;line-height:1.3;color:#F3DCE3}
 .rl i{flex:none;width:64px;height:64px;border-radius:50%;background:var(--mg);color:#fff;font-style:normal;font-weight:900;font-size:34px;text-align:center;line-height:64px}
 .rl b{color:var(--co);font-weight:800}
 .qr{position:absolute;left:150px;top:200px;width:560px;height:560px;border-radius:36px;background:#fff;padding:22px}
@@ -53,14 +53,18 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000}
 .rp .ring2::before{content:"";position:absolute;inset:-20px;border-radius:50%;border:9px dashed var(--co)}
 .rp .ring2 img{width:100%;height:100%;border-radius:50%;object-fit:cover}
 .rp b{display:block;font-weight:900;font-size:110px;line-height:1;color:var(--co)}.rp span{display:block;font-weight:900;font-size:44px;text-transform:uppercase}
-.lbh{position:absolute;left:110px;top:70px}
-.lb{position:absolute;left:110px;right:110px;top:240px;bottom:130px;display:flex;flex-direction:column;gap:12px}
+.lbh{position:absolute;left:110px;top:34px}
+.lb{position:absolute;left:110px;right:110px;top:190px;bottom:44px;display:flex;flex-direction:column;gap:8px}
 .r{flex:none;height:var(--h);display:flex;align-items:center;gap:30px;padding:0 36px;border-radius:24px;background:var(--card);opacity:0;transform:translateY(30px);transition:.6s}
 .r.in{opacity:1;transform:none}
 .r .p{font-weight:900;font-size:calc(var(--h)*.55);width:110px;color:var(--co)}.r .n{flex:1;font-weight:900;font-size:calc(var(--h)*.46);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .r .f{font-weight:700;font-size:calc(var(--h)*.3);color:var(--mut)}.r .s{font-weight:900;font-size:calc(var(--h)*.6);color:var(--sky);width:150px;text-align:right}
 .r.top{background:var(--mg)}.r.top .p,.r.top .s{color:#fff}.r.top .f{color:#fff}
-#snd{position:absolute;left:30px;top:30px;z-index:9;background:var(--sky);color:var(--bg);padding:18px 30px;border-radius:99px;font-weight:900;font-size:26px;text-transform:uppercase;letter-spacing:.06em;display:none}
+#V .col{position:absolute;left:110px;top:190px;width:1010px;bottom:150px;display:flex;flex-direction:column;justify-content:center}
+.col .lab,.col .ttl,.col .txt{position:static;width:auto}
+.col .lab{margin-bottom:14px}.col .txt{margin-top:30px}
+.col .chips{position:static;margin-top:34px}
+#snd{position:absolute;left:1080px;top:18px;z-index:9;background:var(--sky);color:var(--bg);padding:18px 30px;border-radius:99px;font-weight:900;font-size:26px;text-transform:uppercase;letter-spacing:.06em;display:none}
 #mus{position:absolute;right:20px;bottom:6px;z-index:9;font-size:15px;color:#5a1430}
 </style></head>
 <body>
@@ -118,22 +122,22 @@ function clueScene(){
       '<div class="lock" style="top:200px">Приём<br><em>закрыт</em></div>'+
       '<div class="cntbig"><b>'+done+' / '+n.length+'</b><small>сдали протокол</small></div>'+
       '<div class="tg" style="top:620px;grid-template-columns:repeat(6,1fr);gap:14px">'+n.map(function(t){return '<div class="tile'+(t.done?' done':'')+'" style="padding:12px 16px"><b style="font-size:34px">'+p2(t.tno)+'</b><span style="font-size:24px;max-width:150px">'+esc(t.name||'Агентство')+'</span></div>';}).join('')+'</div>'+tape();}
-  var fin=S.stage===6, sz=r.title.length>12?150:r.title.length>9?170:190;
+  var fin=S.stage===6;
   return '<div class="bgw"></div><div class="pill">'+(fin?'Финал · крыша':'Раунд '+S.stage+' из 5')+'</div>'+tmHtml()+
-    '<div class="lab" style="top:300px">'+esc(r.lab)+'</div><div class="ttl" style="top:350px;font-size:'+sz+'px;width:1000px">'+esc(r.title)+'</div>'+
-    '<div class="txt" style="top:'+(r.title.length>10?'690':'590')+'px;font-size:'+(r.title.length>10?36:40)+'px;width:960px">'+esc(r.text)+(r.hi?' <em>'+esc(r.hi)+'</em>':'')+(r.q?' <em style="color:var(--sky)">'+esc(r.q)+'</em>':'')+'</div>'+
+    '<div class="col" style="top:190px;bottom:200px"><div class="lab">'+esc(r.lab)+'</div><div class="ttl" data-max="190" style="font-size:190px">'+esc(r.title)+'</div>'+
+    '<div class="txt" data-max="40" style="font-size:40px">'+esc(r.text)+(r.hi?' <em>'+esc(r.hi)+'</em>':'')+(r.q?' <em style="color:var(--sky)">'+esc(r.q)+'</em>':'')+'</div></div>'+
     '<div class="note">'+(fin?'Протокол «крыша» — на ваших телефонах: два номера':'Папка дела № '+S.stage+' — на ваших телефонах')+'</div>'+
     '<div style="position:absolute;right:110px;bottom:145px;text-align:right;font-weight:900;font-size:30px;color:var(--co)" id="DN">Сдали: '+done+' / '+n.length+'</div>'+ring(r.art)+tape();}
 function scene(){
   var sc=S.sc;
-  if(sc===0)return '<div class="bgw"></div><div class="pill">Forte · 10 декабря 2026</div><div class="lab" style="top:330px">Командная детективная игра</div>'+
-    '<div class="ttl" style="top:380px;font-size:190px;width:1000px">Новогоднее<br>ограбление</div>'+ring('s_title')+tape();
-  if(sc===1)return '<div class="bgw"></div><div class="pill">Что случилось</div><div class="lab" style="top:260px">'+D.crime+' · комната подарков</div>'+
-    '<div class="ttl" style="top:310px;font-size:230px">Мешок<br>пуст</div>'+
-    '<div class="txt" style="top:700px;width:920px;font-size:36px">Окно открыто, под ёлкой — ни одной коробки. Охрана клянётся: чужих не было. <em>Главное время — '+D.crime+'.</em></div>'+
-    '<div class="chips" style="top:850px"><div class="chip"><b>'+D.crime+'</b><span>момент кражи</span></div><div class="chip"><b>12</b><span>подозреваемых</span></div><div class="chip"><b>5</b><span>воров</span></div></div>'+ring('s_story')+tape();
-  if(sc===2)return '<div class="bgw"></div><div class="pill">Правила</div><div class="ttl" style="top:130px;font-size:110px">Как играем</div>'+
-    '<ul class="rl" style="top:290px;width:1050px">'+
+  if(sc===0)return '<div class="bgw"></div><div class="pill">Forte · 10 декабря 2026</div><div class="col"><div class="lab">Командная детективная игра</div>'+
+    '<div class="ttl" data-max="200" style="font-size:150px">Новогоднее<br>ограбление</div></div>'+ring('s_title')+tape();
+  if(sc===1)return '<div class="bgw"></div><div class="pill">Что случилось</div><div class="col"><div class="lab">'+D.crime+' · комната подарков</div>'+
+    '<div class="ttl" data-max="200" style="font-size:200px">Мешок<br>пуст</div>'+
+    '<div class="txt" data-max="38" style="font-size:38px">Окно открыто, под ёлкой — ни одной коробки. Охрана клянётся: чужих не было. <em>Главное время — '+D.crime+'.</em></div>'+
+    '<div class="chips"><div class="chip"><b>'+D.crime+'</b><span>момент кражи</span></div><div class="chip"><b>12</b><span>подозреваемых</span></div><div class="chip"><b>5</b><span>воров</span></div></div></div>'+ring('s_story')+tape();
+  if(sc===2)return '<div class="bgw"></div><div class="pill">Правила</div><div class="ttl" style="top:175px;font-size:100px">Как играем</div>'+
+    '<ul class="rl" style="top:320px;width:960px">'+
     [['Ваш стол — детективное <b>агентство</b>. Придумайте название.'],
      ['Каждый раунд — <b>улика</b> на экране и <b>папка дела</b> на ваших телефонах.'],
      ['Ответ — номер вора — сдаёте <b>с телефона</b>. Первые трое верных получают <b>+1</b>.'],
@@ -146,28 +150,32 @@ function scene(){
       '<div class="txt" style="left:800px;top:680px;width:1000px;font-size:28px;color:var(--mut)">Без тента: '+esc(url.replace(/^https?:\/\//,''))+' + код стола</div>'+
       '<div style="position:absolute;left:800px;top:790px;font-weight:900;font-size:54px;color:var(--sky)">Подключено агентств: '+n.length+'</div>'+tape();}
     return clueScene();}
-  if(sc===4)return '<div class="bgw"></div><div class="pill">Финал</div><div class="ttl" style="top:250px;font-size:210px;width:1000px">Кто же<br>воры?</div>'+
-    '<div class="txt" style="top:690px;width:900px;font-size:40px">Пятеро воров — пятеро раундов. <em>Разоблачаем по одному.</em></div>'+ring('s_arrest')+tape();
+  if(sc===4)return '<div class="bgw"></div><div class="pill">Финал</div><div class="col"><div class="ttl" data-max="220" style="font-size:220px">Кто же<br>воры?</div>'+
+    '<div class="txt" data-max="40" style="font-size:40px">Пятеро воров — пятеро раундов. <em>Разоблачаем по одному.</em></div></div>'+ring('s_arrest')+tape();
   if(sc===5){var k=S.thieves?S.thieves[S.thieves.length-1]:null;if(!k)return '';var s=SUS[k.t]||{name:'?',job:''},ds='';
     for(var i=1;i<=5;i++)ds+='<i class="'+(i<=S.rev?'on':'')+'"></i>';
-    return '<div class="bgw"></div><div class="pill">Вор '+k.n+' из 5 · раунд '+k.n+'</div><div class="big" style="position:absolute;left:110px;top:200px;font-size:170px;line-height:1">№'+p2(k.t)+'</div>'+
-      '<div class="ttl" style="top:380px;font-size:92px;width:1000px">'+esc(s.name)+'</div><div class="lab" style="top:490px">'+esc(s.job)+'</div>'+
-      '<div class="txt" style="top:570px;width:960px;font-size:33px">'+esc(k.why)+'</div><div class="dots">'+ds+'</div>'+ring('s'+p2(k.t))+tape();}
+    return '<div class="bgw"></div><div class="pill">Вор '+k.n+' из 5 · раунд '+k.n+'</div><div class="col"><div class="big" style="font-size:150px;line-height:1">№'+p2(k.t)+'</div>'+
+      '<div class="ttl" data-max="92" style="font-size:92px;margin-top:6px">'+esc(s.name)+'</div><div class="lab" style="margin-top:10px">'+esc(s.job)+'</div>'+
+      '<div class="txt" data-max="34" style="font-size:34px">'+esc(k.why)+'</div></div><div class="dots">'+ds+'</div>'+ring('s'+p2(k.t))+tape();}
   if(sc===6){var rf=S.roof||{ans:[0,0],why:''};
-    return '<div class="bgw"></div><div class="pill">Финал · крыша</div><div class="ttl" style="top:120px;font-size:120px;width:1600px">Мешок поднял<br><span style="color:var(--co)">кто-то из них</span></div>'+
-      '<div class="roof2" style="top:470px;left:110px;gap:90px">'+rf.ans.map(function(n){var s=SUS[n]||{name:'?'};return '<div class="rp"><div class="ring2"><img src="img/big/s'+p2(n)+'.jpg" alt=""></div><div><b>№'+p2(n)+'</b><span>'+esc(s.name)+'</span></div></div>';}).join('')+'</div>'+
-      '<div class="txt" style="top:880px;width:1700px;font-size:30px;line-height:1.3;bottom:auto">'+esc(rf.why)+'</div>'+tape();}
+    return '<div class="bgw"></div><div class="pill">Финал · крыша</div><div class="ttl" style="top:185px;font-size:100px;width:1600px">Мешок поднял<br><span style="color:var(--co)">кто-то из них</span></div>'+
+      '<div class="roof2" style="top:440px;left:140px;gap:90px">'+rf.ans.map(function(n){var s=SUS[n]||{name:'?'};return '<div class="rp"><div class="ring2"><img src="img/big/s'+p2(n)+'.jpg" alt=""></div><div><b>№'+p2(n)+'</b><span>'+esc(s.name)+'</span></div></div>';}).join('')+'</div>'+
+      '<div class="txt" style="top:845px;width:1700px;font-size:28px;line-height:1.3">'+esc(rf.why)+'</div>'+tape();}
   if(sc===7&&S.board){var b=S.board;
-    return '<div class="lbh"><div class="lab" style="position:static">Новогоднее ограбление · Forte</div><div class="ttl" style="position:static;font-size:100px;margin-top:6px">Итоги следствия</div></div><div class="lb" id="LB" style="--h:'+Math.min(100,Math.floor(((1080-240-130)-(b.length-1)*12)/b.length))+'px">'+
-      b.map(function(x,i){return '<div class="r'+(i<3?' top':'')+'"><div class="p">'+(i+1)+'</div><div class="n">'+esc(x.name)+'</div><div class="f">воров найдено: '+x.found+' из 5</div><div class="s">'+x.total+'</div></div>';}).join('')+'</div>'+tape();}
-  if(sc===8)return '<div class="bgw"></div><div class="pill">Дело закрыто</div><div class="lab" style="top:300px">Forte · 2027</div><div class="ttl" style="top:350px;font-size:190px;width:1000px">С наступа-<br>ющим!</div>'+
-    '<div class="txt" style="top:780px;width:900px;font-size:36px">Спасибо, детективы. <em>Подарки вернулись.</em></div>'+ring('s_win_det')+tape();
+    return '<div class="lbh"><div class="lab" style="position:static">Новогоднее ограбление · Forte</div><div class="ttl" style="position:static;font-size:76px;margin-top:4px">Итоги следствия</div></div><div class="lb" id="LB" style="--h:'+Math.min(100,Math.floor(((1080-190-44)-(b.length-1)*8)/b.length))+'px">'+
+      b.map(function(x,i){return '<div class="r'+(i<3?' top':'')+'"><div class="p">'+(i+1)+'</div><div class="n">'+esc(x.name)+'</div><div class="f">воров найдено: '+x.found+' из 5</div><div class="s">'+x.total+'</div></div>';}).join('')+'</div>';}
+  if(sc===8)return '<div class="bgw"></div><div class="pill">Дело закрыто</div><div class="col"><div class="lab">Forte · 2027</div><div class="ttl" data-max="200" style="font-size:104px">С наступающим!</div>'+
+    '<div class="txt" data-max="38" style="font-size:38px">Спасибо, детективы. <em>Подарки вернулись.</em></div></div>'+ring('s_win_det')+tape();
   return '';
 }
+function fitAll(){[].forEach.call(V.querySelectorAll('.col'),function(c){
+  var t=c.querySelector('.ttl'),x=c.querySelector('.txt'),g=0;
+  while(g++<80&&(c.scrollHeight>c.clientHeight+1||(t&&t.scrollWidth>t.clientWidth+1))){
+    if(t&&parseInt(t.style.fontSize)>150)t.style.fontSize=(parseInt(t.style.fontSize)-6)+'px';else if(x&&parseInt(x.style.fontSize)>30)x.style.fontSize=(parseInt(x.style.fontSize)-1)+'px';else if(t&&parseInt(t.style.fontSize)>60)t.style.fontSize=(parseInt(t.style.fontSize)-4)+'px';else break;}});}
 function render(){
   var key=S.sc+'|'+(S.sc===3?S.stage+'|'+S.locked:'')+'|'+(S.sc===5?S.rev:'');
   var fresh=key!==lastKey;
-  V.innerHTML=scene();
+  V.innerHTML=scene();fitAll();
   if(fresh){V.style.animation='none';void V.offsetWidth;V.style.animation='';}
   if(S.sc===7&&S.board){var rows=[].slice.call(V.querySelectorAll('.r')).reverse();
     if(lastSc!==7){var t=600;rows.forEach(function(r,k){t+=rows.length-k<=3?1800:350;setTimeout(function(){r.classList.add('in');},t);});}
@@ -178,6 +186,6 @@ function render(){
 function tick(){if(!S)return;var tm=document.getElementById('TM');if(tm&&S.sc===3&&!S.locked){var r=rem(),started=!!S.tend||S.tleft!=null;
     tm.querySelector('b').textContent=(r===0&&started)?'ВРЕМЯ!':fmt(r);tm.className='tm'+(!started?' dim':(r<=10&&r>0?' low':''));
     var tr=track();if(tr!==curTrack)setTrack(tr);}}
-load();setInterval(load,1500);setInterval(tick,250);
+load();Promise.all([document.fonts.load('900 20px M'),document.fonts.load('600 20px M')]).then(function(){if(S)render();});setInterval(load,1500);setInterval(tick,250);
 </script>
 </body></html>
