@@ -63,7 +63,7 @@ input.in{width:100%;padding:14px;border-radius:12px;border:2px solid var(--line)
 <script>
 var LK='hx_t_'+GAME, T=(Q.get('t')||'').toUpperCase().trim()||localStorage.getItem(LK)||'';
 if(Q.get('t')){localStorage.setItem(LK,T);history.replaceState(null,'',location.pathname+(GAME!=='forte'?'?g='+GAME:''));}
-var S=null, last='', tab='case', pick={}, war=false, busy=false, editName=false, errMsg='';
+var S=null, off=0, last='', tab='case', pick={}, war=false, busy=false, editName=false, errMsg='';
 var X=JSON.parse(localStorage.getItem('hx_x_'+GAME)||'{}');
 var SUS={};D.sus.forEach(function(s){SUS[s.n]=s;});
 function p2(n){return (n<10?'0':'')+n;}
@@ -76,12 +76,16 @@ function load(){
   return rpc('hx_me',{p_code:GAME,p_t:T}).then(function(d){
     if(d.err==='notable'){localStorage.removeItem(LK);T='';errMsg='Код стола не найден. Проверьте код на тенте.';S=null;return render();}
     if(d.err){errMsg='Игра не найдена';return render();}
-    var j=JSON.stringify(d); if(j===last)return; var ae=document.activeElement; if(ae&&ae.tagName==='INPUT'&&S)return; last=j; S=d; errMsg=''; render();
+    off=new Date(d.now).getTime()-Date.now();delete d.now;var j=JSON.stringify(d); if(j===last)return; var ae=document.activeElement; if(ae&&ae.tagName==='INPUT'&&S)return; last=j; S=d; errMsg=''; render();
   }).catch(function(){ /* сеть мигнула — попробуем на следующем такте */ });
 }
 setInterval(function(){if(!document.hidden&&!busy)load();},4000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)load();});
 
+function phRem(){if(S.tend)return Math.max(0,Math.ceil((new Date(S.tend).getTime()-(Date.now()+off))/1000));return S.tleft!=null?S.tleft:null;}
+function tmTxt(){var r=phRem();return r===null?'':(r===0?'ВРЕМЯ!':'⏱ '+Math.floor(r/60)+':'+p2(r%60)+(S.tend?'':' · пауза'));}
+setInterval(function(){var e=document.getElementById('tmr');if(e&&S)e.textContent=tmTxt();},300);
+function tmrBlock(){if(!S||S.stage<1||S.revealed||(!S.tend&&S.tleft==null))return '';return '<div id="tmr" style="margin:10px 0 0;text-align:center;font-weight:900;font-size:34px;color:var(--sky);background:var(--dm);border-radius:14px;padding:8px">'+tmTxt()+'</div>';}
 function stageLbl(){
   if(!S)return '';
   if(S.revealed)return '<span class="pill live">Разоблачение</span>';
@@ -92,7 +96,7 @@ function stageLbl(){
 function render(){
   var H=document.getElementById('H'),M=document.getElementById('M'),N=document.getElementById('N');
   if(!S){H.innerHTML='<div class="tape"></div>';N.innerHTML='';M.innerHTML=joinView();return;}
-  H.innerHTML='<div class="tape"></div><div class="hd"><div><span class="k">Стол №'+S.tno+'</span><b>'+esc(S.name||'Агентство без названия')+'</b></div>'+stageLbl()+'</div>';
+  H.innerHTML='<div class="tape"></div><div class="hd"><div><span class="k">Стол №'+S.tno+'</span><b>'+esc(S.name||'Агентство без названия')+'</b></div>'+stageLbl()+'</div>'+tmrBlock();
   var tabs=[['case','🔎','Дело'],['dos','🗂','Досье'],['news','📰','Газета'],['prot','📝','Протокол']];
   N.innerHTML=tabs.map(function(t){var dot=t[0]==='case'&&tab!=='case'&&S.stage>0&&!myAns(S.stage)&&!S.locked&&!S.revealed;
     return '<button class="'+(tab===t[0]?'on':'')+'" onclick="go(\''+t[0]+'\')"><i>'+t[1]+'</i>'+t[2]+(dot?'<span class="dot"></span>':'')+'</button>';}).join('');

@@ -19,6 +19,7 @@ td{padding:7px 4px;border-bottom:1px solid var(--line);white-space:nowrap}
 td.c{cursor:pointer;font-weight:800}td.cur{background:#3A0A20}
 .ok{color:#7CF29A}.bad{color:var(--co)}.w{background:var(--co);color:var(--bg);border-radius:4px;padding:0 3px;font-size:10px;margin-left:2px}
 .on1{display:inline-block;width:8px;height:8px;border-radius:50%;background:#7CF29A;margin-right:6px}.off1{background:#555}
+button:disabled{opacity:.3}
 .lnk{font-size:12px;word-break:break-all}.lnk a{color:var(--sky)}
 </style></head>
 <body>
@@ -30,10 +31,21 @@ if(location.hash){localStorage.setItem(PK,PIN);history.replaceState(null,'',loca
 var ST=['Лобби','Р1','Р2','Р3','Р4','Р5','Финал'];
 function p2(n){return (n<10?'0':'')+n;}
 function call(act,arg){return rpc('hx_admin',{p_code:GAME,p_pin:PIN,p_act:act||'state',p_arg:arg==null?null:arg}).then(function(d){
-  if(d.err){S=null;document.getElementById('A').innerHTML=login();return;} var n=d.now;delete d.now;var k=JSON.stringify(d);d.now=n;S=d;
+  if(d.err){S=null;document.getElementById('A').innerHTML=login();return;} var n=d.now;off=new Date(n).getTime()-Date.now();delete d.now;var k=JSON.stringify(d);d.now=n;S=d;
   if(k!==lastK||Date.now()-lastR>15000||act!=='state'){lastK=k;lastR=Date.now();render();}});}
-var lastK='',lastR=0,keyOpen=false;
+var lastK='',lastR=0,keyOpen=false,off=0;
 function login(){return '<div class="card" style="max-width:420px;margin:40px auto"><div class="k">Игра «'+esc(GAME)+'»</div><div class="h2" style="margin:8px 0">Пульт ведущего</div><input class="in" id="pn" type="password" inputmode="numeric" placeholder="PIN" style="width:100%;padding:14px;border-radius:12px;border:2px solid var(--line);background:#1A000B;color:#fff;font-size:20px;margin:10px 0"><button class="btn" onclick="PIN=document.getElementById(\'pn\').value.trim();localStorage.setItem(PK,PIN);call()">Войти</button></div>';}
+
+var STEPS=[['Интро',['sc',0]],['Сюжет',['sc',1]],['Правила',['sc',2]],['Лобби',['open',0]],['Раунд 1',['open',1]],['Раунд 2',['open',2]],['Раунд 3',['open',3]],['Раунд 4',['open',4]],['Раунд 5',['open',5]],['Финал: крыша',['open',6]],
+ ['«Кто же воры?»',['rev',0]],['Вор 1',['rev',1]],['Вор 2',['rev',2]],['Вор 3',['rev',3]],['Вор 4',['rev',4]],['Вор 5',['rev',5]],['Крыша: ответ',['hide']],['Итоги + рейтинг',['reveal']],['С наступающим!',['sc',8]]];
+function curStep(){var s=S.sc;if(s<=2)return s;if(s===3)return 3+S.stage+(S.stage>0?0:0);if(s===4)return 10;if(s===5)return 10+S.rev;if(s===6)return 16;if(s===7)return 17;return 18;}
+function go(i){if(i<0||i>=STEPS.length)return;var st=STEPS[i],a=st[1];
+  var f=function(){call(a[0],a[1]);};
+  if(a[0]==='reveal'){sure('Показать итоги на всех телефонах и табло?',f);}else if(a[0]==='open'&&a[1]>0&&S.stage>0&&S.stage!==a[1]&&i<curStep()){sure('Вернуться назад: «'+st[0]+'»? Приём откроется заново.',f);}else f();}
+function remS(){if(S.tend)return Math.max(0,Math.ceil((new Date(S.tend).getTime()-(Date.now()+off))/1000));return S.tleft!=null?S.tleft:S.dflt;}
+function fmtT(s){return Math.floor(s/60)+':'+p2(s%60);}
+function tickH(){var e=document.getElementById('htm');if(e&&S){var r=remS();e.textContent=(r===0&&(S.tend||S.tleft!=null))?'ВРЕМЯ!':fmtT(r);}}
+setInterval(tickH,300);
 function sure(q,f){if(confirm(q))f();}
 function cell(t,r){var p=S.pts.filter(function(x){return x.tno===t&&x.r===r;})[0];
   if(!p)return '<td class="'+(r===S.stage?'cur':'')+'"><span class="mut">·</span></td>';
@@ -49,6 +61,13 @@ function render(){
   var now=new Date(S.now).getTime();
   var h='<div class="top"><div><div class="k">Пульт · игра «'+esc(GAME)+'»</div><div class="h1">'+(S.revealed?'Разоблачение':S.stage===0?'Лобби':S.stage===6?'Финал':'Раунд '+S.stage)+(S.locked&&!S.revealed?' · приём закрыт':'')+'</div></div>'+
     (S.stage>0&&!S.revealed?'<div style="text-align:right"><div class="big">'+sub+' / '+act.length+'</div><div class="k">сдали протокол</div></div>':'')+'</div>';
+  var ci=curStep(),nx=STEPS[ci+1],pv=STEPS[ci-1];
+  h+='<div class="card" style="border:2px solid var(--sky)"><div class="k">Сценарий вечера · сейчас: '+(ci+1)+'/'+STEPS.length+'</div><div class="h2" style="margin:4px 0 10px">'+STEPS[ci][0]+'</div><div class="act"><button class="warn" '+(pv?'':'disabled')+' onclick="go('+(ci-1)+')">◀ '+(pv?pv[0]:'')+'</button><button style="background:var(--sky);color:var(--bg);font-size:16px;padding:14px 22px" '+(nx?'':'disabled')+' onclick="go('+(ci+1)+')">Далее: '+(nx?nx[0]:'—')+' ▶</button></div></div>';
+  if(S.stage>0&&S.sc===3&&!S.revealed){var run=!!S.tend;
+    h+='<div class="card"><div class="k">Таймер (общий: табло и телефоны)</div><div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:6px"><div class="big" id="htm" style="font-size:64px;min-width:170px">'+fmtT(remS())+'</div><div class="act">'+
+      (run?'<button class="warn" onclick="call(\'tpause\')">Пауза</button>':'<button style="background:var(--sky);color:var(--bg)" onclick="call(\'tstart\')">'+(S.tleft!=null?'Продолжить':'Старт')+'</button>')+
+      '<button onclick="call(\'tadd\',30)">+30 с</button><button class="warn" onclick="call(\'treset\')">Сброс</button></div></div></div>';}
+  h+='<div class="card"><div class="k">Музыка на табло</div><div style="display:flex;align-items:center;gap:14px;margin-top:8px"><button class="btn '+(S.mute?'':'ghost')+'" style="width:auto;padding:12px 18px;font-size:14px" onclick="call(\'mute\','+(S.mute?0:1)+')">'+(S.mute?'🔇 Звук выкл':'🔊 Звук вкл')+'</button><input type="range" min="0" max="100" value="'+S.vol+'" style="flex:1;height:30px" onchange="call(\'vol\',+this.value)"><b>'+S.vol+'%</b></div><p class="mut" style="font-size:12px;margin-top:6px">На табло один раз нажмите «Включить звук» (требование браузера).</p></div>';
   h+='<div class="st">'+ST.map(function(l,i){return '<button class="'+(S.stage===i?'on':'')+'" onclick="stage('+i+')">'+l+'</button>';}).join('')+'</div>';
   h+='<div class="act">'+(S.locked?'<button onclick="call(\'unlock\')">Открыть приём</button>':'<button onclick="call(\'lock\')">Закрыть приём</button>')+
     (S.revealed?'<button class="warn" onclick="call(\'hide\')">Скрыть разоблачение</button>':'<button style="background:var(--sky);color:var(--bg)" onclick="sure(\'Показать воров и очки на всех телефонах и табло?\',function(){call(\'reveal\')})">Разоблачение + итоги</button>')+
