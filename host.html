@@ -30,7 +30,9 @@ if(location.hash){localStorage.setItem(PK,PIN);history.replaceState(null,'',loca
 var ST=['Лобби','Р1','Р2','Р3','Р4','Р5','Финал'];
 function p2(n){return (n<10?'0':'')+n;}
 function call(act,arg){return rpc('hx_admin',{p_code:GAME,p_pin:PIN,p_act:act||'state',p_arg:arg==null?null:arg}).then(function(d){
-  if(d.err){S=null;document.getElementById('A').innerHTML=login();return;} S=d;render();});}
+  if(d.err){S=null;document.getElementById('A').innerHTML=login();return;} var n=d.now;delete d.now;var k=JSON.stringify(d);d.now=n;S=d;
+  if(k!==lastK||Date.now()-lastR>15000||act!=='state'){lastK=k;lastR=Date.now();render();}});}
+var lastK='',lastR=0,keyOpen=false;
 function login(){return '<div class="card" style="max-width:420px;margin:40px auto"><div class="k">Игра «'+esc(GAME)+'»</div><div class="h2" style="margin:8px 0">Пульт ведущего</div><input class="in" id="pn" type="password" inputmode="numeric" placeholder="PIN" style="width:100%;padding:14px;border-radius:12px;border:2px solid var(--line);background:#1A000B;color:#fff;font-size:20px;margin:10px 0"><button class="btn" onclick="PIN=document.getElementById(\'pn\').value.trim();localStorage.setItem(PK,PIN);call()">Войти</button></div>';}
 function sure(q,f){if(confirm(q))f();}
 function cell(t,r){var p=S.pts.filter(function(x){return x.tno===t&&x.r===r;})[0];
@@ -59,7 +61,7 @@ function render(){
     '</table><button class="btn ghost" style="margin-top:10px" onclick="showAll=!showAll;render()">'+(showAll?'Только подключённые':'Показать все 16 столов')+'</button></div>';
   h+='<div class="card"><div class="k">Рейтинг (видите только вы до разоблачения)</div>'+S.board.map(function(b,i){return '<div class="row" style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)"><span>'+(i+1)+'. '+esc(b.name)+' <span class="mut">(стол '+b.tno+', воров '+b.found+'/5)</span></span><b>'+b.total+'</b></div>';}).join('')+
     '<p class="mut" style="margin-top:8px;font-size:13px">Ничья — вопрос: «Номер чека из бара (папка №1)?» → 0412, кто первым.</p></div>';
-  h+='<details class="card"><summary class="k">Ответы (секретно)</summary><p style="margin-top:8px">'+S.key.map(function(k){return (k.n===6?'Крыша':'Р'+k.n)+': №'+k.ans.map(p2).join(' и №');}).join(' · ')+'</p></details>';
+  h+='<details class="card" '+(keyOpen?'open':'')+' ontoggle="keyOpen=this.open"><summary class="k">Ответы (секретно)</summary><p style="margin-top:8px">'+S.key.map(function(k){return (k.n===6?'Крыша':'Р'+k.n)+': №'+k.ans.map(p2).join(' и №');}).join(' · ')+'</p></details>';
   var base=location.href.replace(/host\.html.*$/,'');
   h+='<div class="card lnk"><div class="k">Ссылки</div><p>Табло на экран: <a href="'+base+'board.html'+(GAME!=='forte'?'?g='+GAME:'')+'" target="_blank">'+base+'board.html'+(GAME!=='forte'?'?g='+GAME:'')+'</a></p><p>Сайт команд: '+base+(GAME!=='forte'?'?g='+GAME:'')+'</p></div>';
   document.getElementById('A').innerHTML=h;
