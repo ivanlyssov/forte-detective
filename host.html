@@ -38,7 +38,7 @@ function sure(q,f){if(confirm(q))f();}
 function cell(t,r){var p=S.pts.filter(function(x){return x.tno===t&&x.r===r;})[0];
   if(!p)return '<td class="'+(r===S.stage?'cur':'')+'"><span class="mut">·</span></td>';
   var pick=p.pick.map(p2).join('+');
-  return '<td class="c '+(r===S.stage?'cur':'')+'" onclick="del('+t+','+r+')" title="сдан '+p.ord+'-м"><span class="'+(p.ok?'ok':'bad')+'">'+pick+(p.ok?' ✓':' ✗')+'</span>'+(p.warrant?'<span class="w">×2</span>':'')+
+  return '<td class="c '+(r===S.stage?'cur':'')+'" onclick="del('+t+','+r+')" title="сдан '+p.ord+'-м"><span class="'+(p.pts>0?'ok':'bad')+'">'+pick+(r===6?' +'+p.pts:'')+(r===6?'':p.ok?' ✓':' ✗')+'</span>'+(p.warrant?'<span class="w">×2</span>':'')+
     ' <span class="mut" style="font-size:11px">'+p.ord+'</span>'+(p.okord&&p.okord<=3?'<span class="w" style="background:var(--sky)">+1</span>':'')+'</td>';}
 function del(t,r){if(r!==S.stage||S.revealed)return;sure('Удалить протокол стола №'+t+' в этом раунде? Стол сможет сдать заново.',function(){call('del',t);});}
 function render(){
